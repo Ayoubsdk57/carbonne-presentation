@@ -39,4 +39,4 @@ Python · Django · PostgreSQL · Chart.js · pytest
 
 ---
 
-Ayoub Saddiki · ayoub.saddiki.pro@gmail.com
+Ayoub Saddiki · saddiki.ayoub.pro@gmail.com

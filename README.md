@@ -1,6 +1,6 @@
 # Carbonne : comptabilité carbone pour PME du BTP
 
-> **Projet en cours.** Le code source est privé : ce dépôt présente le projet. Démonstration sur demande.
+> **Prototype – version 1.** Le code source est privé : ce dépôt présente le projet. Démonstration sur demande.
 >
 > **Les chiffres affichés sont fictifs.** L'entreprise (« Entreprise Exemple BTP Sàrl »), les chantiers,
 > les fournisseurs (par exemple « Béton Exemple SA » ou « Aciers Exemple Sàrl ») et les factures ont été
@@ -63,15 +63,20 @@ Chiffre d'affaires et effectif par année (avec l'intensité qu'ils donnent), ch
 
 Python · Django · PostgreSQL · Chart.js · fpdf2 · openpyxl · pytest
 
-## État d'avancement
+## Version 1
 
-- [x] Import des bases KBOB, OFEV et EXIOBASE, circuit complet d'une facture (lecture, contrôles, facteur, calcul)
-- [x] Validation humaine, estimations par montant, étiquettes de qualité
-- [x] Tableau de bord avec graphiques
-- [x] Attestation carbone par chantier, exports Excel et PDF du bilan annuel
-- [x] Page Paramètres, détection des doublons, correction des factures
-- [ ] Lecture des factures par l'IA en conditions réelles
-- [ ] Téléversement multiple et import par e-mail
+- Import des bases de facteurs KBOB, OFEV et EXIOBASE, circuit complet d'une facture (lecture, contrôles, facteur, calcul)
+- Validation humaine, estimations par montant, étiquettes de qualité, questions métier
+- Tableau de bord avec graphiques
+- Attestation carbone par chantier, exports Excel et PDF du bilan annuel
+- Page Paramètres, détection des doublons, correction des factures, avoirs et factures en euros
+- 92 tests automatisés (pytest)
+
+## Évolutions prévues
+
+- Lecture des factures par l'IA en conditions réelles, avec mesure de la qualité sur un jeu de 80 factures de test
+- Import des factures par e-mail
+- Leviers de réduction (alternatives moins émettrices, par exemple béton recyclé) et trajectoire de réduction
 
 ---
 

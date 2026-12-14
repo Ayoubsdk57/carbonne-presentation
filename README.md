@@ -1,11 +1,15 @@
 # Carbonne : comptabilité carbone pour PME du BTP
 
 > **Projet en cours.** Le code source est privé : ce dépôt présente le projet. Démonstration sur demande.
-> Toutes les captures utilisent une entreprise et des factures **fictives** de démonstration.
+>
+> **Les chiffres affichés sont fictifs.** L'entreprise (« Entreprise Exemple BTP Sàrl »), les chantiers,
+> les fournisseurs (par exemple « Béton Exemple SA » ou « Aciers Exemple Sàrl ») et les factures ont été
+> inventés pour la démonstration. Ils ne proviennent d'aucune entreprise réelle.
 
 Carbonne calcule l'empreinte carbone d'une entreprise du BTP **à partir de ses factures fournisseurs**, sans saisie manuelle : chaque ligne de facture (béton, acier, carburant, électricité…) est associée à un facteur d'émission officiel, puis les émissions sont agrégées par scope, par chantier et par mois.
 
 ![Tableau de bord](captures/tableau-de-bord.png)
+*Tableau de bord – données fictives.*
 
 ## Ce que fait l'application
 
@@ -19,6 +23,7 @@ Carbonne calcule l'empreinte carbone d'une entreprise du BTP **à partir de ses 
 - **Tableau de bord** : intensité carbone par million de CHF de chiffre d'affaires et son évolution sur la même période de l'année précédente, émissions par employé, émissions mois par mois, principaux postes émetteurs, bilan par chantier.
 
 ![Détail d'une facture à vérifier](captures/detail-facture.png)
+*Facture à vérifier – fournisseur et montants fictifs.*
 
 ## Validation et fiabilité
 
@@ -28,6 +33,7 @@ Carbonne calcule l'empreinte carbone d'une entreprise du BTP **à partir de ses 
 - **Correction et suppression** des factures, avec recalcul immédiat ; la lecture d'origine reste conservée.
 
 ![Liste des factures](captures/factures.png)
+*Liste des factures – données fictives.*
 
 ## Rapports
 
@@ -38,11 +44,14 @@ Carbonne calcule l'empreinte carbone d'une entreprise du BTP **à partir de ses 
 |---|---|
 | ![Attestation carbone d'un chantier](captures/attestation-chantier.png) | ![Rapport annuel PDF](captures/rapport-annuel.png) |
 
+*Attestation et rapport – données fictives.*
+
 ## Paramètres de l'entreprise
 
 Chiffre d'affaires et effectif par année (avec l'intensité qu'ils donnent), chantiers avec montant du marché et surface, rôles Administrateur, Éditeur et Lecteur.
 
 ![Paramètres](captures/parametres.png)
+*Paramètres – entreprise et chantiers fictifs.*
 
 ## Choix de conception
 

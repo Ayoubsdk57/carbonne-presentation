@@ -10,32 +10,59 @@ Carbonne calcule l'empreinte carbone d'une entreprise du BTP **à partir de ses 
 ## Ce que fait l'application
 
 - **Lecture des factures** : les lignes sont extraites telles qu'écrites sur la facture (fournisseur, désignation, quantité, unité, prix HT).
-- **Correspondance avec un facteur d'émission** parmi les 652 facteurs de la base suisse KBOB (construction et énergie), avec mémorisation des corrections de l'utilisateur.
+- **Correspondance avec un facteur d'émission** :
+  - facteurs officiels suisses : 652 facteurs KBOB (construction, énergie, transports, déchets) et facteurs OFEV par litre pour les carburants ;
+  - à défaut de quantité exploitable, **estimation d'après le montant** grâce à 37 ratios monétaires suisses dérivés d'EXIOBASE 3.8.2 ;
+  - chaque correction de l'utilisateur est mémorisée et réappliquée aux factures suivantes.
 - **Calcul des émissions** par scope 1, 2 et 3 (GHG Protocol), par chantier et pour le siège.
-- **Tableau de bord** : intensité carbone par million de CHF de chiffre d'affaires et son évolution, émissions mois par mois, principaux postes émetteurs, bilan par chantier.
-- **Contrôle qualité** : chaque facture passe des contrôles vérifiables (somme des lignes égale au total HT, unité reconnue, facteur trouvé). Une facture qui échoue passe en « À vérifier ».
+- **Qualité des données** : chaque ligne est étiquetée *Mesuré*, *Estimé* ou *Confirmé*, et le bilan indique la part de chaque catégorie.
+- **Tableau de bord** : intensité carbone par million de CHF de chiffre d'affaires et son évolution sur la même période de l'année précédente, émissions par employé, émissions mois par mois, principaux postes émetteurs, bilan par chantier.
 
-![Détail d'une facture](captures/detail-facture.png)
+![Détail d'une facture à vérifier](captures/detail-facture.png)
+
+## Validation et fiabilité
+
+- **Contrôles vérifiables** : somme des lignes égale au total HT, quantité × prix égal au montant, unité reconnue, facteur trouvé. Une facture qui échoue passe en « À vérifier ».
+- **Validation en langage courant** : l'utilisateur choisit parmi 2 ou 3 propositions, chacune avec son estimation de CO₂e, ou exclut la ligne (service, taxe, rabais). Il ne tranche jamais sur un facteur d'émission.
+- **Doublons** : une même facture importée deux fois (deux scans, un PDF puis une photo) est détectée par fournisseur et numéro, et n'est pas comptée tant que l'utilisateur n'a pas tranché.
+- **Correction et suppression** des factures, avec recalcul immédiat ; la lecture d'origine reste conservée.
+
+![Liste des factures](captures/factures.png)
+
+## Rapports
+
+- **Attestation carbone par chantier (PDF)** à joindre aux offres ou à remettre au maître d'ouvrage : émissions, kg CO₂e par CHF du marché et par m², scopes, principaux postes, qualité des données, factures prises en compte, méthode et sources. Une empreinte des données permet de vérifier que deux attestations reposent sur les mêmes factures.
+- **Bilan annuel** en PDF et en Excel, avec le détail de chaque ligne de facture pour une fiduciaire ou un auditeur.
+
+| Attestation de chantier | Rapport annuel |
+|---|---|
+| ![Attestation carbone d'un chantier](captures/attestation-chantier.png) | ![Rapport annuel PDF](captures/rapport-annuel.png) |
+
+## Paramètres de l'entreprise
+
+Chiffre d'affaires et effectif par année (avec l'intensité qu'ils donnent), chantiers avec montant du marché et surface, rôles Administrateur, Éditeur et Lecteur.
+
+![Paramètres](captures/parametres.png)
 
 ## Choix de conception
 
 - **L'IA lit, le code calcule.** Le modèle d'IA recopie ce qui est écrit sur la facture ; les conversions d'unités et les calculs d'émissions sont faits en Python, de façon déterministe et testable.
-- **Traçabilité** : extraction brute conservée, version de la base de facteurs enregistrée, détection des doublons par empreinte du fichier.
-- **Multi-entreprise** : chaque donnée métier est rattachée à une organisation.
-
-![Liste des factures](captures/factures.png)
+- **Traçabilité** : extraction brute conservée, version de chaque base de facteurs enregistrée, facteurs jamais modifiés (une nouvelle version s'ajoute), auteur et date de chaque validation ou correction.
+- **Multi-entreprise** : chaque donnée métier est rattachée à une organisation, et chaque requête filtre sur elle.
 
 ## Technologies
 
-Python · Django · PostgreSQL · Chart.js · pytest
+Python · Django · PostgreSQL · Chart.js · fpdf2 · openpyxl · pytest
 
 ## État d'avancement
 
-- [x] Import de la base KBOB et circuit complet d'une facture (lecture, contrôles, facteur, calcul)
-- [x] Validation humaine des lignes et règles de correspondance
+- [x] Import des bases KBOB, OFEV et EXIOBASE, circuit complet d'une facture (lecture, contrôles, facteur, calcul)
+- [x] Validation humaine, estimations par montant, étiquettes de qualité
 - [x] Tableau de bord avec graphiques
+- [x] Attestation carbone par chantier, exports Excel et PDF du bilan annuel
+- [x] Page Paramètres, détection des doublons, correction des factures
 - [ ] Lecture des factures par l'IA en conditions réelles
-- [ ] Exports Excel / PDF et attestation carbone par chantier
+- [ ] Téléversement multiple et import par e-mail
 
 ---
 

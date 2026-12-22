@@ -16,6 +16,7 @@ Carbonne calcule l'empreinte carbone d'une entreprise du BTP **à partir de ses 
 - **Lecture des factures** : les lignes sont extraites telles qu'écrites sur la facture (fournisseur, désignation, quantité, unité, prix HT).
 - **Correspondance avec un facteur d'émission** :
   - facteurs officiels suisses : 652 facteurs KBOB (construction, énergie, transports, déchets) et facteurs OFEV par litre pour les carburants ;
+  - recherche adaptée aux libellés de chantier : un mot rare (« treillis ») compte plus qu'un mot courant (« béton »). Sur 59 libellés de contrôle écrits pour l'essai, le bon facteur arrive en tête 54 fois et toujours parmi les 8 premiers ;
   - à défaut de quantité exploitable, **estimation d'après le montant** grâce à 37 ratios monétaires suisses dérivés d'EXIOBASE 3.8.2 ;
   - chaque correction de l'utilisateur est mémorisée et réappliquée aux factures suivantes.
 - **Calcul des émissions** par scope 1, 2 et 3 (GHG Protocol), par chantier et pour le siège.

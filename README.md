@@ -57,12 +57,13 @@ Chiffre d'affaires et effectif par année (avec l'intensité qu'ils donnent), ch
 ## Choix de conception
 
 - **L'IA lit, le code calcule.** Le modèle d'IA recopie ce qui est écrit sur la facture ; les conversions d'unités et les calculs d'émissions sont faits en Python, de façon déterministe et testable.
+- **Modèle de langage interchangeable** : Gemini (service en ligne) ou Ollama (modèle installé sur la machine). Par défaut, un service en ligne ne reçoit que les données fictives de démonstration, jamais les factures d'une vraie entreprise.
 - **Traçabilité** : extraction brute conservée, version de chaque base de facteurs enregistrée, facteurs jamais modifiés (une nouvelle version s'ajoute), auteur et date de chaque validation ou correction.
 - **Multi-entreprise** : chaque donnée métier est rattachée à une organisation, et chaque requête filtre sur elle.
 
 ## Technologies
 
-Python · Django · PostgreSQL · Chart.js · fpdf2 · openpyxl · pytest
+Python · Django · PostgreSQL · LangChain · Gemini ou Ollama · Chart.js · fpdf2 · openpyxl · pytest
 
 ## Version 1
 

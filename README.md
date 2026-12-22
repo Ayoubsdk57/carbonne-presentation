@@ -13,7 +13,7 @@ Carbonne calcule l'empreinte carbone d'une entreprise du BTP **à partir de ses 
 
 ## Ce que fait l'application
 
-- **Lecture des factures** : les lignes sont extraites telles qu'écrites sur la facture (fournisseur, désignation, quantité, unité, prix HT).
+- **Lecture des factures par l'IA, en arrière-plan** : les lignes sont recopiées telles qu'écrites sur la facture (fournisseur, désignation, quantité, unité, prix HT). Un nombre absent du texte du PDF met la facture en « À vérifier », et la lecture est relancée automatiquement après une panne du service.
 - **Correspondance avec un facteur d'émission** :
   - facteurs officiels suisses : 652 facteurs KBOB (construction, énergie, transports, déchets) et facteurs OFEV par litre pour les carburants ;
   - recherche adaptée aux libellés de chantier : un mot rare (« treillis ») compte plus qu'un mot courant (« béton »). Sur 59 libellés de contrôle écrits pour l'essai, le bon facteur arrive en tête 54 fois et toujours parmi les 8 premiers ;
@@ -72,7 +72,8 @@ Python · Django · PostgreSQL · LangChain · Gemini ou Ollama · Chart.js · f
 - Tableau de bord avec graphiques
 - Attestation carbone par chantier, exports Excel et PDF du bilan annuel
 - Page Paramètres, détection des doublons, correction des factures, avoirs et factures en euros
-- 92 tests automatisés (pytest)
+- Lecture des factures par l'IA avec file d'attente, testée avec un modèle de langage simulé
+- 139 tests automatisés (pytest)
 
 ## Évolutions prévues
 

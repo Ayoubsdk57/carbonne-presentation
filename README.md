@@ -47,6 +47,19 @@ Carbonne calcule l'empreinte carbone d'une entreprise du BTP **à partir de ses 
 
 *Attestation et rapport – données fictives.*
 
+## Assistant
+
+L'utilisateur pose une question en français. Un agent (LangGraph) choisit parmi trois outils :
+
+- **Documents de méthode** : recherche dans les documents de l'OFEV et de la KBOB, avec un modèle d'embeddings installé sur la machine. La réponse cite le document, la page et l'extrait utilisé.
+- **Calcul d'une émission** : « Combien émettent 1500 litres de diesel ? » Le modèle repère le produit et la quantité, Python fait le calcul avec les facteurs officiels.
+- **Données de l'entreprise** : « Quel chantier émet le plus cette année ? » Lecture seule, limitée à l'entreprise de l'utilisateur. Le modèle n'écrit pas de SQL : il choisit parmi des vues fixes.
+
+Avant l'affichage, le code contrôle la réponse : une citation introuvable dans le document est retirée, un nombre sans source est signalé. Sans extrait exact ni résultat d'outil, l'assistant refuse de répondre.
+
+![Assistant](captures/assistant.png)
+*Assistant – données fictives. Ici, un modèle simulé choisit les outils et rédige ; la recherche, les calculs et les chiffres viennent de l'application.*
+
 ## Paramètres de l'entreprise
 
 Chiffre d'affaires et effectif par année (avec l'intensité qu'ils donnent), chantiers avec montant du marché et surface, rôles Administrateur, Éditeur et Lecteur.
@@ -63,7 +76,7 @@ Chiffre d'affaires et effectif par année (avec l'intensité qu'ils donnent), ch
 
 ## Technologies
 
-Python · Django · PostgreSQL · LangChain · Gemini ou Ollama · Chart.js · fpdf2 · openpyxl · pytest
+Python · Django · PostgreSQL · LangChain · LangGraph · Gemini ou Ollama · sentence-transformers · Chart.js · fpdf2 · openpyxl · pytest
 
 ## Version 1
 
@@ -73,11 +86,13 @@ Python · Django · PostgreSQL · LangChain · Gemini ou Ollama · Chart.js · f
 - Attestation carbone par chantier, exports Excel et PDF du bilan annuel
 - Page Paramètres, détection des doublons, correction des factures, avoirs et factures en euros
 - Lecture des factures par l'IA avec file d'attente, testée avec un modèle de langage simulé
-- 139 tests automatisés (pytest)
+- Assistant à trois outils, avec sources vérifiées, testé avec un modèle de langage simulé
+- 273 tests automatisés (pytest)
 
 ## Évolutions prévues
 
 - Lecture des factures par l'IA en conditions réelles, avec mesure de la qualité sur un jeu de 80 factures de test
+- Assistant avec un vrai modèle de langage, mesuré sur 64 questions préparées
 - Import des factures par e-mail
 - Leviers de réduction (alternatives moins émettrices, par exemple béton recyclé) et trajectoire de réduction
 

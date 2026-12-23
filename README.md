@@ -47,6 +47,14 @@ Carbonne calcule l'empreinte carbone d'une entreprise du BTP **à partir de ses 
 
 *Attestation et rapport – données fictives.*
 
+## Réduire
+
+- **Objectif** : l'entreprise fixe une réduction et une échéance, par exemple −30 % d'intensité carbone d'ici 2030. Chaque année est comparée à la trajectoire, reprise dans le tableau de bord et le bilan annuel.
+- **Leviers** : les achats de l'année sont recalculés, à quantités égales, avec des variantes moins émettrices de la même liste KBOB (autre béton, autre acier, électricité renouvelable). La page donne le gain et ce qu'il faut faire confirmer, par exemple la résistance du béton par l'ingénieur civil.
+
+![Page Réduire](captures/reduire.png)
+*Objectif et leviers – données fictives.*
+
 ## Assistant
 
 L'utilisateur pose une question en français. Un agent (LangGraph) choisit parmi trois outils :
@@ -86,6 +94,7 @@ Python · Django · PostgreSQL · LangChain · LangGraph · Gemini ou Ollama · 
 - Attestation carbone par chantier, exports Excel et PDF du bilan annuel
 - Page Paramètres, détection des doublons, correction des factures, avoirs et factures en euros
 - Lecture des factures par l'IA avec file d'attente, testée avec un modèle de langage simulé
+- Page Réduire : objectif, trajectoire et variantes moins émettrices
 - Assistant à trois outils, avec sources vérifiées, testé avec un modèle de langage simulé
 - 273 tests automatisés (pytest)
 
@@ -94,7 +103,6 @@ Python · Django · PostgreSQL · LangChain · LangGraph · Gemini ou Ollama · 
 - Lecture des factures par l'IA en conditions réelles, avec mesure de la qualité sur un jeu de 80 factures de test
 - Assistant avec un vrai modèle de langage, mesuré sur 64 questions préparées
 - Import des factures par e-mail
-- Leviers de réduction (alternatives moins émettrices, par exemple béton recyclé) et trajectoire de réduction
 
 ---
 

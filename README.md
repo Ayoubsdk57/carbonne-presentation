@@ -77,10 +77,17 @@ Avant l'affichage, le code contrôle la réponse : une citation introuvable dans
 
 ## Paramètres de l'entreprise
 
-Chiffre d'affaires et effectif par année (avec l'intensité qu'ils donnent), chantiers avec montant du marché et surface, rôles Administrateur, Éditeur et Lecteur.
+Chiffre d'affaires et effectif par année (avec l'intensité qu'ils donnent), chantiers avec montant du marché et surface, membres et invitations.
 
 ![Paramètres](captures/parametres.png)
-*Paramètres – entreprise et chantiers fictifs.*
+*Paramètres – entreprise, chantiers et membres fictifs.*
+
+## Comptes et sécurité
+
+- **Invitations** : un administrateur invite une personne avec un lien à usage unique, valable 7 jours. La base ne garde que l'empreinte du lien.
+- **Rôles** : Administrateur (tout), Éditeur (factures et chantiers), Lecteur (consultation). Une entreprise garde toujours au moins un administrateur.
+- **Connexion** : par identifiant ou adresse e-mail. Après 5 échecs pour un même compte depuis la même adresse IP, elle est refusée pendant 15 minutes.
+- **Pages** : une politique de sécurité du contenu (CSP) bloque tout script que l'application n'a pas inclus elle-même. Les réglages de production imposent le HTTPS et des cookies sécurisés.
 
 ## Choix de conception
 
@@ -99,6 +106,7 @@ Python · Django · PostgreSQL · LangChain · LangGraph · Gemini ou Ollama · 
 - Validation humaine, estimations par montant, étiquettes de qualité, questions métier
 - Tableau de bord avec graphiques
 - Attestation carbone par chantier, numérotée et archivée ; exports Excel et PDF du bilan annuel
+- Comptes : invitations par lien, rôles, limite d'essais à la connexion
 - Page Paramètres, détection des doublons, correction des factures, avoirs et factures en euros
 - Lecture des factures par l'IA avec file d'attente, testée avec un modèle de langage simulé
 - Page Réduire : objectif, trajectoire et variantes moins émettrices

@@ -42,6 +42,7 @@ Carbonne calcule l'empreinte carbone d'une entreprise du BTP **à partir de ses 
 ## Rapports
 
 - **Attestation carbone par chantier (PDF)** à joindre aux offres ou à remettre au maître d'ouvrage : émissions, kg CO₂e par CHF du marché et par m², scopes, principaux postes, qualité des données, factures prises en compte, méthode et sources. Une empreinte des données permet de vérifier que deux attestations reposent sur les mêmes factures.
+- **Attestations archivées** : une attestation établie reçoit un numéro (ATT-2026-001) et son PDF est conservé tel quel, avec son empreinte SHA-256. Si des factures changent ensuite, la page le signale et l'ancien document reste consultable.
 - **Bilan annuel** en PDF et en Excel, avec le détail de chaque ligne de facture pour une fiduciaire ou un auditeur.
 
 | Attestation de chantier | Rapport annuel |
@@ -49,6 +50,9 @@ Carbonne calcule l'empreinte carbone d'une entreprise du BTP **à partir de ses 
 | ![Attestation carbone d'un chantier](captures/attestation-chantier.png) | ![Rapport annuel PDF](captures/rapport-annuel.png) |
 
 *Attestation et rapport – données fictives.*
+
+![Attestations archivées d'un chantier](captures/attestations.png)
+*Attestations d'un chantier – données fictives. La première est provisoire : une facture restait à vérifier.*
 
 ## Réduire
 
@@ -94,7 +98,7 @@ Python · Django · PostgreSQL · LangChain · LangGraph · Gemini ou Ollama · 
 - Import des bases de facteurs KBOB, OFEV et EXIOBASE, circuit complet d'une facture (lecture, contrôles, facteur, calcul)
 - Validation humaine, estimations par montant, étiquettes de qualité, questions métier
 - Tableau de bord avec graphiques
-- Attestation carbone par chantier, exports Excel et PDF du bilan annuel
+- Attestation carbone par chantier, numérotée et archivée ; exports Excel et PDF du bilan annuel
 - Page Paramètres, détection des doublons, correction des factures, avoirs et factures en euros
 - Lecture des factures par l'IA avec file d'attente, testée avec un modèle de langage simulé
 - Page Réduire : objectif, trajectoire et variantes moins émettrices

@@ -89,6 +89,13 @@ Chiffre d'affaires et effectif par année (avec l'intensité qu'ils donnent), ch
 - **Connexion** : par identifiant ou adresse e-mail. Après 5 échecs pour un même compte depuis la même adresse IP, elle est refusée pendant 15 minutes.
 - **Pages** : une politique de sécurité du contenu (CSP) bloque tout script que l'application n'a pas inclus elle-même. Les réglages de production imposent le HTTPS et des cookies sécurisés.
 
+## Sur téléphone
+
+Les pages s'adaptent aux petits écrans : le menu passe en haut, les cartes se placent les unes sous les autres et les tableaux défilent.
+
+![Tableau de bord, objectif et leviers sur téléphone](captures/telephone.png)
+*Tableau de bord, objectif et leviers sur téléphone – données fictives.*
+
 ## Choix de conception
 
 - **L'IA lit, le code calcule.** Le modèle d'IA recopie ce qui est écrit sur la facture ; les conversions d'unités et les calculs d'émissions sont faits en Python, de façon déterministe et testable.

@@ -13,6 +13,7 @@ Carbonne calcule l'empreinte carbone d'une entreprise du BTP **à partir de ses 
 
 ## Ce que fait l'application
 
+- **Import par lot** : jusqu'à 50 factures à la fois, en PDF ou en photo, avec un récapitulatif. Un fichier déjà importé est signalé et n'est pas compté deux fois.
 - **Lecture des factures par l'IA, en arrière-plan** : les lignes sont recopiées telles qu'écrites sur la facture (fournisseur, désignation, quantité, unité, prix HT). Un nombre absent du texte du PDF met la facture en « À vérifier », et la lecture est relancée automatiquement après une panne du service.
 - **Correspondance avec un facteur d'émission** :
   - facteurs officiels suisses : 652 facteurs KBOB (construction, énergie, transports, déchets) et facteurs OFEV par litre pour les carburants ;
@@ -24,14 +25,16 @@ Carbonne calcule l'empreinte carbone d'une entreprise du BTP **à partir de ses 
 - **Tableau de bord** : intensité carbone par million de CHF de chiffre d'affaires et son évolution sur la même période de l'année précédente, émissions par employé, émissions mois par mois, principaux postes émetteurs, bilan par chantier.
 
 ![Détail d'une facture à vérifier](captures/detail-facture.png)
-*Facture à vérifier – fournisseur et montants fictifs.*
+*Facture à vérifier, avec une question sur le carburant de la pelle louée – fournisseur et montants fictifs.*
 
 ## Validation et fiabilité
 
 - **Contrôles vérifiables** : somme des lignes égale au total HT, quantité × prix égal au montant, unité reconnue, facteur trouvé. Une facture qui échoue passe en « À vérifier ».
 - **Validation en langage courant** : l'utilisateur choisit parmi 2 ou 3 propositions, chacune avec son estimation de CO₂e, ou exclut la ligne (service, taxe, rabais). Il ne tranche jamais sur un facteur d'émission.
+- **Questions métier** : l'application demande ce que la facture ne dit pas, par exemple « Le carburant de cet engin était-il compris dans le prix de location ? ». Les litres déclarés sont ajoutés au scope 1. Si la quantité est inconnue, aucun chiffre n'est inventé.
 - **Doublons** : une même facture importée deux fois (deux scans, un PDF puis une photo) est détectée par fournisseur et numéro, et n'est pas comptée tant que l'utilisateur n'a pas tranché.
 - **Correction et suppression** des factures, avec recalcul immédiat ; la lecture d'origine reste conservée.
+- **Relancer l'analyse** : la facture est relue, et les choix déjà faits sont conservés sur les lignes identiques.
 
 ![Liste des factures](captures/factures.png)
 *Liste des factures – données fictives.*

@@ -103,9 +103,23 @@ Les pages s'adaptent aux petits écrans : le menu passe en haut, les cartes se p
 - **Traçabilité** : extraction brute conservée, version de chaque base de facteurs enregistrée, facteurs jamais modifiés (une nouvelle version s'ajoute), auteur et date de chaque validation ou correction.
 - **Multi-entreprise** : chaque donnée métier est rattachée à une organisation, et chaque requête filtre sur elle.
 
+## Tests
+
+273 tests automatisés (pytest). GitHub Actions les lance à chaque envoi de code, sur une base PostgreSQL neuve. Les modèles de langage y sont remplacés par des serveurs locaux simulés : aucun service externe n'est appelé.
+
+## Sources et licences
+
+| Source | Utilisée pour |
+|---|---|
+| KBOB, ecobau, IPB : « Données des écobilans dans la construction », version 9.0 | Matériaux, énergie, transports, déchets |
+| OFEV : facteurs d'émission de CO₂ de l'inventaire suisse, janvier 2026 | Carburants au litre (combustion seule) |
+| EXIOBASE 3.8.2 (Stadler et al.), licence CC BY-SA 4.0 | Estimations d'après le montant |
+
+Une page de l'application, accessible sans compte, présente ces sources et leurs limites. La table dérivée d'EXIOBASE y est téléchargeable sous la même licence.
+
 ## Technologies
 
-Python · Django · PostgreSQL · LangChain · LangGraph · Gemini ou Ollama · sentence-transformers · Chart.js · fpdf2 · openpyxl · pytest
+Python · Django · PostgreSQL · LangChain · LangGraph · Gemini ou Ollama · sentence-transformers · Chart.js · fpdf2 · openpyxl · pytest · GitHub Actions
 
 ## Version 1
 
@@ -118,7 +132,7 @@ Python · Django · PostgreSQL · LangChain · LangGraph · Gemini ou Ollama · 
 - Lecture des factures par l'IA avec file d'attente, testée avec un modèle de langage simulé
 - Page Réduire : objectif, trajectoire et variantes moins émettrices
 - Assistant à trois outils, avec sources vérifiées, testé avec un modèle de langage simulé
-- 273 tests automatisés (pytest)
+- 273 tests automatisés (pytest), lancés à chaque envoi de code
 
 ## Évolutions prévues
 

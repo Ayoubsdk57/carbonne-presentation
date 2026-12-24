@@ -91,10 +91,10 @@ Chiffre d'affaires et effectif par année (avec l'intensité qu'ils donnent), ch
 
 ## Sur téléphone
 
-Les pages s'adaptent aux petits écrans : le menu passe en haut, les cartes se placent les unes sous les autres et les tableaux défilent.
+Les pages s'adaptent aux petits écrans : le menu passe en haut, les cartes se placent les unes sous les autres, et une facture se vérifie sans défiler sur le côté.
 
-![Tableau de bord, objectif et leviers sur téléphone](captures/telephone.png)
-*Tableau de bord, objectif et leviers sur téléphone – données fictives.*
+![Tableau de bord, vérification d'une facture et objectif sur téléphone](captures/telephone.png)
+*Tableau de bord, vérification d'une facture et objectif sur téléphone – données fictives.*
 
 ## Choix de conception
 
@@ -105,7 +105,7 @@ Les pages s'adaptent aux petits écrans : le menu passe en haut, les cartes se p
 
 ## Tests
 
-273 tests automatisés (pytest). GitHub Actions les lance à chaque envoi de code, sur une base PostgreSQL neuve. Les modèles de langage y sont remplacés par des serveurs locaux simulés : aucun service externe n'est appelé.
+275 tests automatisés (pytest). GitHub Actions les lance à chaque envoi de code, sur une base PostgreSQL neuve. Les modèles de langage y sont remplacés par des serveurs locaux simulés : aucun service externe n'est appelé.
 
 ## Sources et licences
 
@@ -132,7 +132,7 @@ Python · Django · PostgreSQL · LangChain · LangGraph · Gemini ou Ollama · 
 - Lecture des factures par l'IA avec file d'attente, testée avec un modèle de langage simulé
 - Page Réduire : objectif, trajectoire et variantes moins émettrices
 - Assistant à trois outils, avec sources vérifiées, testé avec un modèle de langage simulé
-- 273 tests automatisés (pytest), lancés à chaque envoi de code
+- 275 tests automatisés (pytest), lancés à chaque envoi de code
 
 ## Évolutions prévues
 

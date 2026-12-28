@@ -23,6 +23,8 @@ Carbonne calcule l'empreinte carbone d'une entreprise du BTP **à partir de ses 
 - **Calcul des émissions** par scope 1, 2 et 3 (GHG Protocol), par chantier et pour le siège.
 - **Qualité des données** : chaque ligne est mesurée (quantité × facteur officiel), estimée d'après le montant ou confirmée par une personne, et le bilan indique la part de chaque catégorie.
 - **Bilan de l'année** : émissions par scope comparées aux mêmes mois de l'année précédente, intensité carbone par million de CHF de chiffre d'affaires, émissions par employé, mois par mois, principaux postes émetteurs et chantiers. La page indique aussi les factures à vérifier.
+- **Page par chantier** : émissions, kg CO₂e par franc de marché et par m², principaux postes, factures et attestations au même endroit.
+- **Recherche** : une facture se retrouve par fournisseur, numéro, article ou montant, avec des filtres par année, par chantier et par état.
 
 ![Détail d'une facture à vérifier](captures/detail-facture.png)
 *Facture à vérifier : les lignes à gauche, l'original à droite, et une question sur le carburant de la pelle louée – fournisseur et montants fictifs.*
@@ -31,6 +33,7 @@ Carbonne calcule l'empreinte carbone d'une entreprise du BTP **à partir de ses 
 
 - **Contrôles vérifiables** : somme des lignes égale au total HT, quantité × prix égal au montant, unité reconnue, facteur trouvé. Une facture qui échoue passe en « À vérifier ».
 - **Validation en langage courant** : l'utilisateur choisit parmi 2 ou 3 propositions, chacune avec son estimation de CO₂e, ou exclut la ligne (service, taxe, rabais). Il ne tranche jamais sur un facteur d'émission.
+- **Original à côté des lignes** : la facture d'origine reste affichée pendant la vérification. Après une décision, la page passe à la ligne suivante à vérifier ; un bouton ouvre ensuite la prochaine facture.
 - **Questions métier** : l'application demande ce que la facture ne dit pas, par exemple « Le carburant de cet engin était-il compris dans le prix de location ? ». Les litres déclarés sont ajoutés au scope 1. Si la quantité est inconnue, aucun chiffre n'est inventé.
 - **Doublons** : une même facture importée deux fois (deux scans, un PDF puis une photo) est détectée par fournisseur et numéro, et n'est pas comptée tant que l'utilisateur n'a pas tranché.
 - **Correction et suppression** des factures, avec recalcul immédiat ; la lecture d'origine reste conservée.
@@ -124,8 +127,9 @@ Python · Django · PostgreSQL · LangChain · LangGraph · Gemini ou Ollama · 
 ## Version 1
 
 - Import des bases de facteurs KBOB, OFEV et EXIOBASE, circuit complet d'une facture (lecture, contrôles, facteur, calcul)
-- Validation humaine, estimations par montant, étiquettes de qualité, questions métier
+- Validation humaine, estimations par montant, qualité des données, questions métier
 - Bilan comparé à l'année précédente, avec graphiques
+- Recherche des factures, page par chantier
 - Attestation carbone par chantier, numérotée et archivée ; exports Excel et PDF du bilan annuel
 - Comptes : invitations par lien, rôles, limite d'essais à la connexion
 - Page Paramètres, détection des doublons, correction des factures, avoirs et factures en euros

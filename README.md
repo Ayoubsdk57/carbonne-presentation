@@ -8,8 +8,8 @@
 
 Carbonne calcule l'empreinte carbone d'une entreprise du BTP **à partir de ses factures fournisseurs**, sans saisie manuelle : chaque ligne de facture (béton, acier, carburant, électricité…) est associée à un facteur d'émission officiel, puis les émissions sont agrégées par scope, par chantier et par mois.
 
-![Tableau de bord](captures/tableau-de-bord.png)
-*Tableau de bord – données fictives.*
+![Bilan de l'année](captures/tableau-de-bord.png)
+*Bilan de l'année – données fictives.*
 
 ## Ce que fait l'application
 
@@ -21,11 +21,11 @@ Carbonne calcule l'empreinte carbone d'une entreprise du BTP **à partir de ses 
   - à défaut de quantité exploitable, **estimation d'après le montant** grâce à 37 ratios monétaires suisses dérivés d'EXIOBASE 3.8.2 ;
   - chaque correction de l'utilisateur est mémorisée et réappliquée aux factures suivantes.
 - **Calcul des émissions** par scope 1, 2 et 3 (GHG Protocol), par chantier et pour le siège.
-- **Qualité des données** : chaque ligne est étiquetée *Mesuré*, *Estimé* ou *Confirmé*, et le bilan indique la part de chaque catégorie.
-- **Tableau de bord** : intensité carbone par million de CHF de chiffre d'affaires et son évolution sur la même période de l'année précédente, émissions par employé, émissions mois par mois, principaux postes émetteurs, bilan par chantier.
+- **Qualité des données** : chaque ligne est mesurée (quantité × facteur officiel), estimée d'après le montant ou confirmée par une personne, et le bilan indique la part de chaque catégorie.
+- **Bilan de l'année** : émissions par scope comparées aux mêmes mois de l'année précédente, intensité carbone par million de CHF de chiffre d'affaires, émissions par employé, mois par mois, principaux postes émetteurs et chantiers. La page indique aussi les factures à vérifier.
 
 ![Détail d'une facture à vérifier](captures/detail-facture.png)
-*Facture à vérifier, avec une question sur le carburant de la pelle louée – fournisseur et montants fictifs.*
+*Facture à vérifier : les lignes à gauche, l'original à droite, et une question sur le carburant de la pelle louée – fournisseur et montants fictifs.*
 
 ## Validation et fiabilité
 
@@ -43,7 +43,7 @@ Carbonne calcule l'empreinte carbone d'une entreprise du BTP **à partir de ses 
 
 - **Attestation carbone par chantier (PDF)** à joindre aux offres ou à remettre au maître d'ouvrage : émissions, kg CO₂e par CHF du marché et par m², scopes, principaux postes, qualité des données, factures prises en compte, méthode et sources. Une empreinte des données permet de vérifier que deux attestations reposent sur les mêmes factures.
 - **Attestations archivées** : une attestation établie reçoit un numéro (ATT-2026-001) et son PDF est conservé tel quel, avec son empreinte SHA-256. Si des factures changent ensuite, la page le signale et l'ancien document reste consultable.
-- **Bilan annuel** en PDF et en Excel, avec le détail de chaque ligne de facture pour une fiduciaire ou un auditeur.
+- **Rapport annuel** en PDF et en Excel, avec le détail de chaque ligne de facture pour une fiduciaire ou un auditeur.
 
 | Attestation de chantier | Rapport annuel |
 |---|---|
@@ -51,12 +51,12 @@ Carbonne calcule l'empreinte carbone d'une entreprise du BTP **à partir de ses 
 
 *Attestation et rapport – données fictives.*
 
-![Attestations archivées d'un chantier](captures/attestations.png)
-*Attestations d'un chantier – données fictives. La première est provisoire : une facture restait à vérifier.*
+![Page d'un chantier](captures/chantier.png)
+*Page d'un chantier, avec ses factures et ses attestations – données fictives. La première attestation est provisoire : une facture restait à vérifier.*
 
 ## Réduire
 
-- **Objectif** : l'entreprise fixe une réduction et une échéance, par exemple −30 % d'intensité carbone d'ici 2030. Chaque année est comparée à la trajectoire, reprise dans le tableau de bord et le bilan annuel.
+- **Objectif** : l'entreprise fixe une réduction et une échéance, par exemple −30 % d'intensité carbone d'ici 2030. Chaque année est comparée à la trajectoire, reprise dans le bilan et le rapport annuel.
 - **Leviers** : les achats de l'année sont recalculés, à quantités égales, avec des variantes moins émettrices de la même liste KBOB (autre béton, autre acier, électricité renouvelable). La page donne le gain et ce qu'il faut faire confirmer, par exemple la résistance du béton par l'ingénieur civil.
 
 ![Page Réduire](captures/reduire.png)
@@ -77,10 +77,10 @@ Avant l'affichage, le code contrôle la réponse : une citation introuvable dans
 
 ## Paramètres de l'entreprise
 
-Chiffre d'affaires et effectif par année (avec l'intensité qu'ils donnent), chantiers avec montant du marché et surface, membres et invitations.
+Chiffre d'affaires et effectif par année (avec l'intensité qu'ils donnent), nom de l'entreprise, membres et invitations.
 
 ![Paramètres](captures/parametres.png)
-*Paramètres – entreprise, chantiers et membres fictifs.*
+*Paramètres – entreprise et membres fictifs.*
 
 ## Comptes et sécurité
 
@@ -91,10 +91,10 @@ Chiffre d'affaires et effectif par année (avec l'intensité qu'ils donnent), ch
 
 ## Sur téléphone
 
-Les pages s'adaptent aux petits écrans : le menu passe en haut, les cartes se placent les unes sous les autres, et une facture se vérifie sans défiler sur le côté.
+Les pages s'adaptent aux petits écrans : le menu se replie derrière un bouton, les tableaux deviennent des listes, et une facture se vérifie sans défiler sur le côté.
 
-![Tableau de bord, vérification d'une facture et objectif sur téléphone](captures/telephone.png)
-*Tableau de bord, vérification d'une facture et objectif sur téléphone – données fictives.*
+![Bilan, vérification d'une facture et page d'un chantier sur téléphone](captures/telephone.png)
+*Bilan, vérification d'une facture et page d'un chantier sur téléphone – données fictives.*
 
 ## Choix de conception
 
@@ -125,7 +125,7 @@ Python · Django · PostgreSQL · LangChain · LangGraph · Gemini ou Ollama · 
 
 - Import des bases de facteurs KBOB, OFEV et EXIOBASE, circuit complet d'une facture (lecture, contrôles, facteur, calcul)
 - Validation humaine, estimations par montant, étiquettes de qualité, questions métier
-- Tableau de bord avec graphiques
+- Bilan comparé à l'année précédente, avec graphiques
 - Attestation carbone par chantier, numérotée et archivée ; exports Excel et PDF du bilan annuel
 - Comptes : invitations par lien, rôles, limite d'essais à la connexion
 - Page Paramètres, détection des doublons, correction des factures, avoirs et factures en euros

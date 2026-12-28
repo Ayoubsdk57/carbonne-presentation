@@ -105,10 +105,11 @@ Les pages s'adaptent aux petits écrans : le menu se replie derrière un bouton,
 - **Modèle de langage interchangeable** : Gemini (service en ligne) ou Ollama (modèle installé sur la machine). Par défaut, un service en ligne ne reçoit que les données fictives de démonstration, jamais les factures d'une vraie entreprise.
 - **Traçabilité** : extraction brute conservée, version de chaque base de facteurs enregistrée, facteurs jamais modifiés (une nouvelle version s'ajoute), auteur et date de chaque validation ou correction.
 - **Multi-entreprise** : chaque donnée métier est rattachée à une organisation, et chaque requête filtre sur elle.
+- **Une interface d'outil comptable** : tableaux denses et alignés, totaux soulignés comme dans un relevé, montants écrits comme en Suisse (5'580.00). Un état ne s'affiche que si quelqu'un doit agir : une facture validée n'a pas d'étiquette. Les pages sont pensées pour quatre usages : comptabilité, direction, conduite de travaux, fiduciaire.
 
 ## Tests
 
-275 tests automatisés (pytest). GitHub Actions les lance à chaque envoi de code, sur une base PostgreSQL neuve. Les modèles de langage y sont remplacés par des serveurs locaux simulés : aucun service externe n'est appelé.
+313 tests automatisés (pytest). GitHub Actions les lance à chaque envoi de code, sur une base PostgreSQL neuve. Les modèles de langage y sont remplacés par des serveurs locaux simulés : aucun service externe n'est appelé.
 
 ## Sources et licences
 
@@ -136,7 +137,7 @@ Python · Django · PostgreSQL · LangChain · LangGraph · Gemini ou Ollama · 
 - Lecture des factures par l'IA avec file d'attente, testée avec un modèle de langage simulé
 - Page Réduire : objectif, trajectoire et variantes moins émettrices
 - Assistant à trois outils, avec sources vérifiées, testé avec un modèle de langage simulé
-- 275 tests automatisés (pytest), lancés à chaque envoi de code
+- 313 tests automatisés (pytest), lancés à chaque envoi de code
 
 ## Évolutions prévues
 
